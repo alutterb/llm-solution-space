@@ -22,5 +22,13 @@
     "chunk": "chunks/02-practice.md",
     "review": "reviews/02-practice-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Remaining parts accepted",
+    "summary": "The rest of the write-up is written: its claims with what would prove each one wrong, the attempts to break them, where they fail, and who checked what. The claims stop where no program can check an answer, which covers choosing a problem and judging a result, and no check of the work by a person is on record.",
+    "chunk": "chunks/03-tests-and-frame.md",
+    "review": "reviews/03-tests-and-frame-round2.md",
+    "rounds": 2
   }
 ]
