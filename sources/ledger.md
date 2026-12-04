@@ -16,27 +16,40 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 
 **[Feferman06]** S. Feferman, *Are There Absolutely Unsolvable Problems? Gödel's Dichotomy*, Philosophia Mathematica, 2006. https://math.stanford.edu/~feferman/papers/dichotomy.pdf
 - Gödel's 1951 statement, as quoted there: "Either mathematics is incompletable in this sense, that its evident axioms can never be comprised in a finite rule, that is to say, the human mind (even within the realm of pure mathematics) infinitely surpasses the powers of any finite machine, or else there exist absolutely unsolvable diophantine problems of the type specified."
+- Gödel did not claim to have proved which alternative holds: "he stated his conclusion from the second incompleteness theorem only as a disjunction, despite his personal conviction that mind is not equivalent to a finite machine"
 - Feferman on the argument for the first alternative: "It seems to me that there is an equivocation in Gödel's 'proof' of the dichotomy and in the Lucas-Penrose arguments"
 
 **[IEP-LP]** Jason Megill, *The Lucas-Penrose Argument about Gödel's Theorem*, Internet Encyclopedia of Philosophy. https://iep.utm.edu/lp-argue/
 - "The argument claims that Gödel's first incompleteness theorem shows that the human mind is not a Turing machine, that is, a computer."
+- The core of Lucas's argument, as summarised there: "Lucas then refutes this thesis by producing S's Gödel sentence, which we can see is true, but the Turing machine cannot."
+- "if a formal system (in which we can prove a suitable amount of number theory) is consistent, the Gödel sentence is true but unprovable in the system"
 - "First, some claim that we cannot establish our own consistency, whether we are consistent or not."
 - "Whiteley (1962) responded to Lucas by arguing that humans have similar limitations to the one that Lucas's argument attributes to machines"
 - The sentence Whiteley built: "Lucas cannot consistently assert this formula."
+- Penrose went on from the argument to claims about physics, which the write-up does not examine: "Penrose thinks the Gödelian argument implies, for example, that consciousness must somehow arise from the quantum realm"
 - We did not open Lucas's 1961 paper or Whiteley's 1962 reply. Both are cited only through this article.
 
 **[PS26]** R. Panigrahy and V. Sharan, *Limitations on Accurate, Trusted, Human-level Reasoning*, arXiv:2509.21654v2, 7 May 2026. https://arxiv.org/abs/2509.21654
 - "If an AI system is accurate and trusted by some set of individuals H, then it cannot be a human-level reasoning system."
 - "for such an accurate, trusted system there are task instances which are easily and provably solvable by a human but not by the system"
+- "We define a system to be accurate if it does not make any false claims"
+- What "trusted" means there: "h has the assumption that the system is accurate"
+- The construction is a program that asks the system about itself: "If A outputs that Gödel program is well-behaved, then the program enters an infinite loop."
+- "If A is accurate, this is a contradiction, hence A cannot output Gödel program is well-behaved."
+- "If A does not output Gödel program is well-behaved, then the program immediately terminates and hence is well-behaved."
+- "Therefore if A is accurate and trusted by H, then individuals in H can prove that Gödel program is well-behaved by the proof sketched above."
 - "Our proofs draw parallels to Gödel's incompleteness theorems and Turing's proof of the undecidability of the halting problem"
 - "The goal of our work is distinct from that of Penrose and Lucas, and we do not aim to show a separation between any AI system and human reasoning."
 - "with a core objection being that humans also cannot be certain that their own reasoning process is sound"
 
 **[Merrill23]** W. Merrill and A. Sabharwal, *The Parallelism Tradeoff: Limitations of Log-Precision Transformers*, arXiv:2207.00729v4, 2023. https://arxiv.org/abs/2207.00729
 - "We prove that transformers whose arithmetic precision is logarithmic in the number of input tokens (and whose feedforward nets are computable using space linear in their input) can be simulated by constant-depth logspace-uniform threshold circuits."
+- What follows from it is conditional on an unproved conjecture of complexity theory, that some problems solvable in polynomial time cannot be solved in logarithmic space. If so, "then transformers cannot even accurately solve linear equalities or check membership in an arbitrary context-free grammar with empty productions"
 
 **[Merrill24]** W. Merrill and A. Sabharwal, *The Expressive Power of Transformers with Chain of Thought*, ICLR 2024. https://arxiv.org/abs/2310.07923
 - "provably unsolvable by standard transformers that answer immediately after reading their input"
+- "Does such intermediate generation fundamentally extend the computational power of a decoder-only transformer? We show that the answer is yes, but the amount of increase depends crucially on the amount of intermediate generation."
+- With a number of steps in proportion to the length of the input: "adds a clear new ability (under standard complexity conjectures): recognizing all regular languages"
 - "polynomial steps with generalized pre-norm make them recognize exactly the class of polynomial-time solvable problems"
 
 **[Hahn20]** M. Hahn, *Theoretical Limitations of Self-Attention in Neural Sequence Models*, arXiv:1906.06755v2, 2020. https://arxiv.org/abs/1906.06755
@@ -50,7 +63,7 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 
 **[Schuurmans23]** D. Schuurmans, *Memory Augmented Large Language Models are Computationally Universal*, arXiv:2301.04589, 2023. https://arxiv.org/abs/2301.04589
 - "Any deterministic language model that conditions on strings of bounded length is equivalent to a finite automaton, hence computationally limited."
-- "can be combined with an associative read-write memory to exactly simulate the execution of a universal Turing machine"
+- "We establish that an existing large language model, Flan-U-PaLM 540B, can be combined with an associative read-write memory to exactly simulate the execution of a universal Turing machine"
 - "it does not require any modification of the language model weights"
 
 **[Qiao26]** Y. Qiao, L. Yu, R. Qiu and X.-S. Gao, *On the Turing Completeness of Transformers and Agents*, arXiv:2609.20335v1, 17 September 2026. https://arxiv.org/abs/2609.20335
@@ -70,21 +83,31 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "we define a formal world where hallucination is defined as inconsistencies between a computable LLM and a computable ground truth function"
 - "we show that LLMs cannot learn all the computable functions and will therefore inevitably hallucinate if used as general problem solvers"
 - The result is stated for every computable model: "hallucination is inevitable for any computable LLM"
+- The method: "Specifically, we will use the diagonalization argument in our proof."
+- A model that never answers is outside the result: "If an LLM never answers, then it will never hallucinate."
 
 **[Kalai24]** A. T. Kalai and S. S. Vempala, *Calibrated Language Models Must Hallucinate*, arXiv:2311.14648v3, 2024. https://arxiv.org/abs/2311.14648
 - "there is an inherent statistical lower-bound on the rate that pretrained language models hallucinate certain types of facts, having nothing to do with the transformer LM architecture or data quality"
 - "For “arbitrary” facts whose veracity cannot be determined from the training data, we show that hallucinations must occur at a certain rate for language models that satisfy a statistical calibration condition"
+- The authors on its reach: "It should not be taken to mean that hallucination is inevitable."
+- Further training can lower the rate: "procedures that reduce hallucination rates at the cost of reducing calibration as well"
+- So can a lookup: "This also justifies the mitigation of consulting a fact database at generation time"
 
 **[Abbe24]** E. Abbe, S. Bengio, A. Lotfi, C. Sandon and O. Saremi, *How Far Can Transformers Reason? The Globality Barrier and Inductive Scratchpad*, arXiv:2406.06467v3, 2024. https://arxiv.org/abs/2406.06467
 - "We show here experimentally and theoretically under additional assumptions that distributions with high globality cannot be learned efficiently."
+- Scratch space the model is not taught how to use does not help: "agnostic scratchpads cannot break the globality barrier"
 - "educated scratchpads can break the globality with intermediate steps"
 
 **[Chen24]** L. Chen, B. Peng and H. Wu, *Theoretical limitations of multi-layer Transformer*, arXiv:2412.02975v1, 2024. https://arxiv.org/abs/2412.02975
 - "we prove the first unconditional lower bound against multi-layer decoder-only transformers"
+- "any L-layer decoder-only transformer needs a polynomial model dimension"
+- "to perform sequential composition of L functions over an input of n tokens"
 - "a provable advantage of chain-of-thought, exhibiting a task that becomes exponentially easier with chain-of-thought"
 
 **[Sikka25]** V. Sikka and V. Sikka, *Hallucination Stations: On Some Basic Limitations of Transformer-Based Language Models*, arXiv:2507.07505, 2025. https://arxiv.org/abs/2507.07505
 - "We show that beyond a certain complexity, LLMs are incapable of carrying out computational and agentic tasks or verifying their accuracy."
+- The argument counts the operations in one response. On models that think before answering: "the token budget for reasoning steps is far smaller than what would be necessary to carry out many complex tasks"
+- "while our work is about the limitations of individual LLMs, multiple LLMs working together can obviously achieve higher abilities"
 
 **[Shojaee25]** P. Shojaee and others, *The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity*, arXiv:2506.06941v3, 2025. https://arxiv.org/abs/2506.06941
 - "we show that frontier LRMs face a complete accuracy collapse beyond certain complexities"
@@ -135,7 +158,8 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 **[Epoch-ARC3]** Epoch AI, review of ARC-AGI-3, dated 30 October 2026. https://epoch.ai/benchmarks/arc-agi-3/review
 - "All levels were fully solved by at least 2 humans, but only 145/342 of the human attempts on the public set"
 - "the average human tester would only score 48% on the public set"
-- "Reasoning is discarded after every action, and history is trimmed at 175,000 characters, roughly 10-14 frames of memory."
+- "The 'Standard' harness substantially under-elicits models."
+- Of that harness: "Reasoning is discarded after every action, and history is trimmed at 175,000 characters, roughly 10-14 frames of memory."
 - "every model evaluated at the same effort level under both harnesses scored substantially higher with the 'Provider Adapter' harness"
 
 **[METR26]** METR, *AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure*, 20 November 2026. https://metr.org/blog/2026-11-20-q4-2026-capability-update/
@@ -143,20 +167,31 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "On our tasks which require choices in the absence of clear empirical feedback, AI agents appear to have worse judgment than human experts"
 - "This matters especially when feedback is slow or the available tests provide limited evidence that a solution will generalize."
 - "Current public frontier models have an estimated time horizon of up to 27 hours on the verifiable subset of our TH2 tasks."
+- The test behind the next line is "a benchmark where models need to rate critiques of philosophical arguments"
 - "all public models are still below the estimated agreement level of expert humans spending 15 minutes"
+- "For instance, in one task we found that compared to an expert scorer, model judges overestimate an output's quality when the output is made by a similarly strong or stronger model."
+- The board-game test: "agents aim for as many of 21 objectives as possible, which they discover by playing the game many times and keeping notes that persist across playthroughs"
+- On learning that game by playing it: "We find that GPT-6 Astra learns a little from playthroughs, completing about 3 more objectives by the end, while Fable 5.1 barely learns. However, humans seem to learn much more in fewer playthroughs."
 - "the best human went from 9 to all 21 objectives in 6 playthroughs"
 - "When we recruited our own human baseliners, we typically failed to find humans that outperform the current frontier models."
 - "we observe AI agents had high percentile performance but were generally unable to beat the very top performing humans"
+- "The first of these two task families was 15 Al Zimmermann contests, multi-month long optimization competitions."
+- "We find the median placement of the strongest models (Fable 5.1, Opus 5.5 and GPT-6 Astra) is the 96th to 98th percentile of human participants (97 to 413 participants per contest)."
+- "We estimate that a dedicated human participant might spend between 90 hr and 180 hr over the course of the competition."
 - "In the median contest, roughly 4 humans beat the strongest models we tested"
 - "For AZsPCs, models had 48 hours on a 28-core machine, and participants had about three months."
 - "top human contributors still can reach much larger speedups than AI agents"
 - "The best AI agent run (of 2 to 5 runs per model) reached a 15.7% speedup over our starting record in 48 hours."
-- "estimated spending about 60 hours for a 41% speedup over the previous record"
+- "The author of a recent unusually strong record (#92), with AI assistance for coding, estimated spending about 60 hours for a 41% speedup over the previous record."
+- On the same task: "we find that agents outperform and are cheaper than competent speedrunners"
 - "time horizons are doubling roughly every 3.61 months"
 - "automation is highest in well-specified, verifiable execution tasks and lowest in open-ended scientific ideation and long-horizon research taste."
 
 **[FP2]** M. Abouzaid and others, *First Proof Second Batch*, arXiv:2606.18119v1, 16 June 2026. https://arxiv.org/abs/2606.18119
+- On the first batch, early in 2026: "In the first batch, we made our problems public, allowed the community to work on them for a week, and then released the solutions." And: "we did not grade the solutions"
+- "Each solution was graded by at least two referees who are experts in the mathematical area of the problem."
 - "Across all four systems, a combined total of 7 problems received at least one passing grade (rated as essentially flawless or requiring only minor revisions)."
+- From the report's list of editorial decisions, by our count: system A received a passing grade on six problems (1, 2, 3, 5, 7 and 9), systems B and C on five each, system D on one. No submission passed on problems 4, 8 or 10.
 - "most notably Problem 4 (metric geometry), where no system made substantial progress"
 - "AI systems tended to perform best when a problem was structurally similar to results already in the literature."
 - "At present we do not have concrete proposals for devising experiments that would measure the ability of AI systems to produce interesting new conjectures, or useful mathematical definitions and frameworks."
@@ -164,12 +199,17 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 **[FP3]** First Proof, press release on the third batch, 14 October 2026. https://1stproof.org/third-batch-press-release.html
 - "First Proof tested five AI systems on ten research mathematics problems"
 - "which were known to have solutions of at most 12 pages"
-- "reaching 9 of 10 and 7 of 10 respectively"
+- "Thirty expert reviewers met at Carnegie Mellon's Institute for Computer-Aided Reasoning in Mathematics (ICARM) on October 8 and 9 to grade the anonymized solutions for correctness, exposition, and attribution of prior work."
+- "All testing took place between October 2 and 5, with 24 hours for each system and no human input."
+- "The ProofCouncil harness and the underlying OpenAI model each answered two more problems correctly than in the previous batch, reaching 9 of 10 and 7 of 10 respectively."
+- "ProofCouncil and OpenAI respectively cost $1,888 and $36"
 - "Each of the 10 questions in the benchmark was solved correctly by some system, setting aside citation and exposition issues."
 - "Exposition remains generally weak: even the top system ProofCouncil had a third of its responses receive negative average scores."
 
 **[Epoch-Erdos]** Epoch AI, FrontierMath Erdős benchmark page. https://epoch.ai/benchmarks/frontiermath-erdos Read 3 December 2026.
 - "All 68 problems in FrontierMath Erdős were open when we created the benchmark in August 2026. Since then, 17 of them have been solved."
+- That count is not of AI solutions alone: "We list every problem that anyone has solved, whether or not AI was involved."
+- "Each model gets one attempt per problem, with a budget of $300 and 72 hours of working time."
 
 **[Epoch-Open]** Epoch AI, FrontierMath Open Problems page. https://epoch.ai/frontiermath/open-problems Read 3 December 2026.
 - "potential solutions can be checked for accuracy by a bespoke computer program, which we call a verifier"
@@ -178,8 +218,11 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 **[Epoch-EBR]** Epoch AI, EBR-bench page. https://epoch.ai/benchmarks/ebr-bench Read 3 December 2026.
 - "In our early experiments, we saw little evidence of learning from experience: scores stay roughly flat over repeated play, well below an expert human baseline."
 - "As of the release of GPT-6 Astra, we now observe above-median-human average performance, and occasionally top-human performance, from frontier models."
+- "A single playthrough of the segment we evaluate takes an experienced human 2–4 hours, and mastering the game can require dozens of playthroughs."
+- "The top score from any human so far is 21 out of 21."
 
 **[ClockBench]** ClockBench page. https://clockbench.ai/ Read 3 December 2026.
+- "ClockBench evaluates whether models can read analog clocks - a task that is trivial for humans, but many AI models struggle with."
 - From the table: top human accuracy 95%, average human 90.7%, top model 87.8% (Claude Fable 5.2 Max).
 
 **[IMO26]** AFP, *AI catches up with humans to score 100% at top maths contest*, The Star, 23 July 2026. https://www.thestar.com.my/tech/tech-news/2026/07/23/ai-catches-up-with-humans-to-score-100-at-top-maths-contest

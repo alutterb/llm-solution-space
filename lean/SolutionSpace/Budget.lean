@@ -15,8 +15,9 @@ Three facts fix what a budget of attempts buys.
    `1 - (1 - p) ^ k`, which is at least `1 - exp (-(k * p))`. So about `1 / p` attempts are enough.
 3. If each of `n` steps fails with chance at most `δ`, all of them succeed with chance at least
    `1 - n * δ`. A check after every step lets each step be retried on its own, which makes `δ`
-   small. Without such checks one attempt must get all `n` steps right at once, with chance
-   `q ^ n` when the steps are independent.
+   small: about `log (n / ε) / q` tries per step bring the chance of failure below `ε`. Without
+   such checks one attempt must get all `n` steps right at once, with chance `q ^ n` when the
+   steps are independent.
 
 Probabilities are written `μ.real A`, the probability of the event `A` as a real number.
 Independent draws are modelled by the product measure `Measure.pi`.
@@ -121,6 +122,33 @@ theorem prob_checked_chain_ge (μ : Measure Ω) [IsProbabilityMeasure μ] (n m :
       (by linarith [measureReal_nonneg (μ := μ) (s := A)])
   have h := one_add_mul_le_pow (a := -(1 - μ.real A) ^ m) (by linarith) n
   have h2 : (1 + -(1 - μ.real A) ^ m) ^ n = (1 - (1 - μ.real A) ^ m) ^ n := by ring
+  linarith
+
+/-- How many tries per step are enough. If `m * q` is at least `log (n / ε)`, then every step has a
+right try with chance at least `1 - ε`. So the tries needed per step grow only like the logarithm
+of the number of steps, and the whole task takes about `n * log (n / ε) / q` tries. -/
+theorem prob_checked_chain_ge_of_tries (μ : Measure Ω) [IsProbabilityMeasure μ] (n m : ℕ)
+    {A : Set Ω} (hA : MeasurableSet A) (ε : ℝ) (hε : 0 < ε) (hn : 0 < n)
+    (hm : Real.log (n / ε) ≤ m * μ.real A) :
+    1 - ε ≤
+      (Measure.pi fun _ : Fin n => Measure.pi fun _ : Fin m => μ).real
+        (Set.pi Set.univ fun _ => {ω | ∃ j, ω j ∈ A}) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  -- One step fails all `m` tries with chance `(1 - q) ^ m ≤ exp (-(m * q)) ≤ ε / n`.
+  have h1 : (1 - μ.real A) ^ m ≤ Real.exp (-(m * μ.real A)) := by
+    have h := pow_le_pow_left₀ (by linarith [measureReal_le_one (μ := μ) (s := A)])
+      (Real.one_sub_le_exp_neg (μ.real A)) m
+    rwa [← Real.exp_nat_mul, show (m : ℝ) * -μ.real A = -(m * μ.real A) by ring] at h
+  have h2 : Real.exp (-(m * μ.real A)) ≤ ε / n := by
+    have h : Real.exp (-(m * μ.real A)) ≤ Real.exp (-Real.log (n / ε)) :=
+      Real.exp_le_exp.mpr (by linarith)
+    have h' : Real.exp (-Real.log (n / ε)) = ε / n := by
+      rw [Real.exp_neg, Real.exp_log (by positivity), inv_div]
+    rwa [h'] at h
+  have h3 : n * (1 - μ.real A) ^ m ≤ ε := by
+    calc (n : ℝ) * (1 - μ.real A) ^ m ≤ n * (ε / n) := by gcongr; exact h1.trans h2
+      _ = ε := by field_simp
+  have h4 := prob_checked_chain_ge μ n m hA
   linarith
 
 /-! ### Trying candidates from most probable to least -/

@@ -82,4 +82,5 @@ open SolutionSpace
 #print axioms prob_some_draw_bounds
 #print axioms prob_checked_chain
 #print axioms prob_checked_chain_ge
+#print axioms prob_checked_chain_ge_of_tries
 #print axioms rank_le_one_div_prob
