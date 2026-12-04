@@ -3,7 +3,9 @@
 Usage: python3 -I loop/save_source.py <key> <url> <folder>
 
 Writes <folder>/<key>/raw.pdf or raw.html, and <folder>/<key>/text.txt. A PDF is turned into
-text with the `pdftotext` program. A web page has its tags, scripts and styles removed.
+text with the `pdftotext` program, in reading order, so the two columns of a page are not mixed.
+A web page has its tags, scripts and styles removed. An arXiv abstract link is saved as the
+paper's PDF, because most quotations come from the body of the paper.
 The saved texts are kept outside this repository, because most sources are under copyright.
 """
 import html.parser
@@ -15,6 +17,7 @@ import urllib.request
 key, url, folder = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 target = folder / key
 target.mkdir(parents=True, exist_ok=True)
+url = url.replace("://arxiv.org/abs/", "://arxiv.org/pdf/")
 
 request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (source check)"})
 with urllib.request.urlopen(request, timeout=60) as response:
@@ -22,8 +25,7 @@ with urllib.request.urlopen(request, timeout=60) as response:
 
 if data[:4] == b"%PDF":
     (target / "raw.pdf").write_bytes(data)
-    subprocess.run(["pdftotext", "-layout", str(target / "raw.pdf"), str(target / "text.txt")],
-                   check=True)
+    subprocess.run(["pdftotext", str(target / "raw.pdf"), str(target / "text.txt")], check=True)
 else:
     (target / "raw.html").write_bytes(data)
 
