@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-03",
+    "title": "Plan accepted",
+    "summary": "The write-up will argue that whether people can solve problems language models cannot depends on what each side may use: steps, writable memory, tools and training. It will show that each proved limit either stops applying once a model gets back what it was denied, or holds for every program, and then read the 2026 test results for what people still do better.",
+    "chunk": "chunks/00-plan.md",
+    "review": "reviews/00-plan-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Sections 1 and 2 accepted",
+    "summary": "The question has two quick answers, and both are now proved: a model that may simply store answers gets any single question right, while a model that reads only a fixed stretch of recent text must eventually repeat itself. Of twelve proved limits examined, eight lift once the model gets steps, memory, a tool or different training, and four bind people too unless people can do what no program can.",
+    "chunk": "chunks/01-principle.md",
+    "review": "reviews/01-principle-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Sections 3 and 4 accepted",
+    "summary": "When a program can check answers, a solver need only be right once, so B attempts reach problems where one attempt has about a 1 in B chance. On 3 December 2026 people still led at the top of long contests, in judgment without quick feedback, in learning from few plays and in proofs others can learn from; two of our five advance predictions about that record were wrong.",
+    "chunk": "chunks/02-practice.md",
+    "review": "reviews/02-practice-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Remaining parts accepted",
+    "summary": "The rest of the write-up is written: its claims with what would prove each one wrong, the attempts to break them, where they fail, and who checked what. The claims stop where no program can check an answer, which covers choosing a problem and judging a result, and no check of the work by a person is on record.",
+    "chunk": "chunks/03-tests-and-frame.md",
+    "review": "reviews/03-tests-and-frame-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Write-up accepted",
+    "summary": "The whole write-up, put together from the accepted pieces, passed review. Its answer is that whether people can solve problems language models cannot depends on what each side may use: no theorem we found gives such a problem once a model has memory, tools and time, and no check of the work by a person is on record.",
+    "chunk": "paper.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 1
+  }
+]
