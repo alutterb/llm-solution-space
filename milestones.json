@@ -1,0 +1,10 @@
+[
+  {
+    "date": "2026-12-03",
+    "title": "Plan accepted",
+    "summary": "The write-up will argue that whether people can solve problems language models cannot depends on what each side may use: steps, writable memory, tools and training. It will show that each proved limit either stops applying once a model gets back what it was denied, or holds for every program, and then read the 2026 test results for what people still do better.",
+    "chunk": "chunks/00-plan.md",
+    "review": "reviews/00-plan-round2.md",
+    "rounds": 2
+  }
+]
