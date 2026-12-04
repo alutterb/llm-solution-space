@@ -118,8 +118,9 @@ theorem prob_checked_chain (μ : Measure Ω) [IsProbabilityMeasure μ] (n m : �
         (Set.pi Set.univ fun _ => {ω | ∃ j, ω j ∈ A}) = (1 - (1 - μ.real A) ^ m) ^ n := by
   rw [prob_every_draw, prob_some_draw μ m hA]
 
-/-- That chance is at least `1 - n * (1 - q) ^ m`. So a few tries per step are enough, and the
-number of tries grows with the number of steps only through `n * m`. -/
+/-- That chance is at least `1 - n * (1 - q) ^ m`. So a few tries per step are enough, and
+`prob_checked_chain_ge_of_tries` says how many: a number that grows like the logarithm of the
+number of steps. -/
 theorem prob_checked_chain_ge (μ : Measure Ω) [IsProbabilityMeasure μ] (n m : ℕ) {A : Set Ω}
     (hA : MeasurableSet A) :
     1 - n * (1 - μ.real A) ^ m ≤
