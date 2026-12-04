@@ -134,8 +134,8 @@ theorem prob_checked_chain_ge (μ : Measure Ω) [IsProbabilityMeasure μ] (n m :
   linarith
 
 /-- How many tries per step are enough. If `m * q` is at least `log (n / ε)`, then every step has a
-right try with chance at least `1 - ε`. So the tries needed per step grow only like the logarithm
-of the number of steps, and the whole task takes about `n * log (n / ε) / q` tries. -/
+right try with chance at least `1 - ε`. So the tries per step that are enough grow only like the
+logarithm of the number of steps, and the whole task takes about `n * log (n / ε) / q` tries. -/
 theorem prob_checked_chain_ge_of_tries (μ : Measure Ω) [IsProbabilityMeasure μ] (n m : ℕ)
     {A : Set Ω} (hA : MeasurableSet A) (ε : ℝ) (hε : 0 < ε) (hn : 0 < n)
     (hm : Real.log (n / ε) ≤ m * μ.real A) :
