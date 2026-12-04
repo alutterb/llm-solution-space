@@ -74,7 +74,6 @@ open SolutionSpace
 
 -- What a checker and a budget of attempts can reach.
 #print axioms prob_some_attempt_le
-#print axioms prob_all_steps_ge
 #print axioms prob_every_draw
 #print axioms prob_some_draw
 #print axioms one_sub_pow_le_mul

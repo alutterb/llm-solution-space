@@ -15,11 +15,10 @@ Three facts fix what a budget of attempts buys.
    `1 - (1 - p) ^ k`, which is at least `1 - exp (-(k * p))`. So about `1 / p` attempts are enough.
    That is a statement about one problem. Across a set of problems whose chances differ, the
    expected share solved is at most what the same formula gives for the average chance.
-3. If each of `n` steps fails with chance at most `δ`, all of them succeed with chance at least
-   `1 - n * δ`. A check after every step lets each step be retried on its own, which makes `δ`
-   small: about `log (n / ε) / q` tries per step bring the chance of failure below `ε`. Without
-   such checks one attempt must get all `n` steps right at once, with chance `q ^ n` when the
-   steps are independent.
+3. A check after every step lets each of `n` steps be retried on its own, and about
+   `log (n / ε) / q` tries per step bring the chance that some step fails below `ε`. Without such
+   checks one attempt must get all `n` steps right at once, with chance `q ^ n` when the steps are
+   independent.
 
 Probabilities are written `μ.real A`, the probability of the event `A` as a real number.
 Independent draws are modelled by the product measure `Measure.pi`.
@@ -42,18 +41,6 @@ theorem prob_some_attempt_le (μ : Measure Ω) [IsProbabilityMeasure μ] {k : �
   calc μ.real (⋃ i, E i) ≤ ∑ i, μ.real (E i) := measureReal_iUnion_fintype_le E
     _ ≤ ∑ _i : Fin k, p := Finset.sum_le_sum fun i _ => h i
     _ = k * p := by simp
-
-/-- If each of `n` steps fails with chance at most `δ`, all `n` succeed with chance at least
-`1 - n * δ`. Nothing is assumed about how the steps depend on one another. -/
-theorem prob_all_steps_ge (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ} (E : Fin n → Set Ω)
-    (δ : ℝ) (h : ∀ i, μ.real (E i)ᶜ ≤ δ) : 1 - n * δ ≤ μ.real (⋂ i, E i) := by
-  have hc : μ.real (⋂ i, E i)ᶜ ≤ n * δ := by
-    rw [Set.compl_iInter]
-    exact prob_some_attempt_le μ (fun i => (E i)ᶜ) δ h
-  have h1 : (1 : ℝ) ≤ μ.real (⋂ i, E i) + μ.real (⋂ i, E i)ᶜ := by
-    have := measureReal_union_le (μ := μ) (⋂ i, E i) (⋂ i, E i)ᶜ
-    rwa [Set.union_compl_self, probReal_univ] at this
-  linarith
 
 /-! ### Independent attempts -/
 

@@ -61,8 +61,8 @@ EDITS = [
     # The counts are from the eight reviews in reviews/: 3, 0, 2, 0, 1, 0, 4 and 0 points under
     # "Wrong".
     (
-        "the reviewing model filed 6 points as wrong in its 6 rounds on the plan and the four sections, all since fixed",
-        "the reviewing model filed 10 points as wrong in its 8 rounds on the plan and on the pieces this write-up was put together from, all since fixed",
+        "We have not measured how often it misses a mistake.",
+        "In its 8 rounds on the plan and on the three units this write-up was put together from, it filed 10 points as wrong, all since fixed. We have not measured how often it misses a mistake.",
     ),
     (
         "The table gives the reviews of the units that passed before this part was written.",
@@ -78,7 +78,8 @@ EDITS = [
         "| Sections 3 and 4 passed in their second round with a score of 96 | `reviews/02-practice-round2.md`; commit `7a69bcf`; `milestones.json`, entry 3 |\n"
         "| The first review of the other parts scored 83. It found four errors. A sentence credited two papers about steps with the gain from memory. This log dated the growth of the list of allowances before the review that caused it. A sentence said the record has no task longer than a few days, against Table 5. And a theorem that proves a number of tries is enough was said to prove that the tries must grow. All four were fixed | `reviews/03-tests-and-frame-round1.md`; `responses/03-tests-and-frame-round1.md` |\n"
         "| The other parts passed in their second round with a score of 96 | `reviews/03-tests-and-frame-round2.md`; commit `2df6cfc`; `milestones.json`, entry 4 |\n"
-        "| The write-up was put together from the three units by a script, in the order the structure sets. Every change of wording made after a unit passed is listed with its reason | `loop/assemble.py`; `loop/paper_edits.py` |",
+        "| The write-up was put together from the three units by a script, in the order the structure sets. Every change of wording made after a unit passed is listed with its reason | `loop/assemble.py`; `loop/paper_edits.py` |\n"
+        "| After the write-up passed its review with a score of 97, an automated review run before delivery found the abstract too dense and one theorem that nothing cited. On a direction received through the orchestrating agent, the writing model cut the abstract to four short sentences, adding nothing and changing no number, and the delivery pipeline deleted the theorem. Everything cut from the abstract is still said elsewhere in the write-up. The reviewing model has not seen the shorter abstract | `reviews/paper-round1.md`; `milestones.json`, entry 5; `chunks/03-tests-and-frame.md`; `loop/paper_edits.py`; `lean/SolutionSpace/Budget.lean` |",
     ),
     # Timed from the files of the eight rounds: the build log is written when a round starts and
     # the review when it ends. The shortest took 2 minutes 15 seconds, the longest 21 minutes.

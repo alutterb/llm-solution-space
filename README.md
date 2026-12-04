@@ -19,7 +19,7 @@ The write-up is `paper.md`. It was built a piece at a time: `chunks/00-plan.md` 
 
 | Path | What it holds |
 |---|---|
-| `chunks/` | The write-up, in the pieces that went to review, each as it passed. `00-plan.md` is the plan. |
+| `chunks/` | The write-up, in the pieces that went to review, each as it passed, except that the abstract in `03-tests-and-frame.md` was shortened afterwards, as the decision log in `paper.md` records. `00-plan.md` is the plan. |
 | `reviews/` | Every review, including the rounds that did not pass. `<chunk>-round<k>.md` is the reviewer's raw output and ends with its `SCORE:` line. It is written once and never edited. `<chunk>-round<k>-lake-build.txt` is the Lean build log for that round. |
 | `responses/` | What the researcher changed after a review that did not pass, and what it declined to change. |
 | `records/` | The predictions written before any search or proof. |
