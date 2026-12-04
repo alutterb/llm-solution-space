@@ -4,11 +4,12 @@ Usage, from the repo root:
   python3 loop/assemble.py | python3 loop/paper_edits.py > paper.md
 
 Each edit is a pair (old, new), and the old text must occur exactly once. A passed chunk stays in
-chunks/ exactly as it was reviewed. The edits are of three kinds. Some take up a point that a
-passing review left open, or that the review of one chunk raised about wording another chunk
-shares, and the note above each names the review. Some repair a pointer, such as "the next part",
-that no longer points at the right place. The rest fill in a fact that was not known when the
-chunk was written, such as the chunk's own review rounds.
+chunks/ exactly as it was reviewed, except the abstract of 03-tests-and-frame.md, which was
+shortened afterwards, as the decision log records. The edits are of three kinds. Some take up a
+point that a passing review left open, or that the review of one chunk raised about wording
+another chunk shares, and the note above each names the review. Some repair a pointer, such as
+"the next part", that no longer points at the right place. The rest fill in a fact that was not
+known when the chunk was written, such as the chunk's own review rounds.
 """
 import re
 import sys
@@ -79,13 +80,33 @@ EDITS = [
         "| The first review of the other parts scored 83. It found four errors. A sentence credited two papers about steps with the gain from memory. This log dated the growth of the list of allowances before the review that caused it. A sentence said the record has no task longer than a few days, against Table 5. And a theorem that proves a number of tries is enough was said to prove that the tries must grow. All four were fixed | `reviews/03-tests-and-frame-round1.md`; `responses/03-tests-and-frame-round1.md` |\n"
         "| The other parts passed in their second round with a score of 96 | `reviews/03-tests-and-frame-round2.md`; commit `2df6cfc`; `milestones.json`, entry 4 |\n"
         "| The write-up was put together from the three units by a script, in the order the structure sets. Every change of wording made after a unit passed is listed with its reason | `loop/assemble.py`; `loop/paper_edits.py` |\n"
-        "| After the write-up passed its review with a score of 97, an automated review run before delivery found the abstract too dense and one theorem that nothing cited. On a direction received through the orchestrating agent, the writing model cut the abstract to four short sentences, adding nothing and changing no number, and the delivery pipeline deleted the theorem. Everything cut from the abstract is still said elsewhere in the write-up. The reviewing model has not seen the shorter abstract | `reviews/paper-round1.md`; `milestones.json`, entry 5; `chunks/03-tests-and-frame.md`; `loop/paper_edits.py`; `lean/SolutionSpace/Budget.lean` |",
+        "| After the write-up passed its review with a score of 97, an automated review run before delivery found the abstract too dense and one theorem that nothing cited. On a direction received through the orchestrating agent, the writing model cut the abstract to four short sentences, adding nothing and changing no number, and the delivery pipeline deleted the theorem. Everything cut from the abstract is still said elsewhere in the write-up. The same review found two sentences that counted a company's announcement among four published reports, a contest placement given without the word median, and two wrong sentences in the notebook's text. All were corrected. The reviewing model has not seen the shorter abstract or these corrections | `reviews/paper-round1.md`; `milestones.json`, entry 5; `chunks/03-tests-and-frame.md`; `loop/paper_edits.py`; `lean/SolutionSpace/Budget.lean`; `analysis/figures.ipynb` |",
     ),
     # Timed from the files of the eight rounds: the build log is written when a round starts and
     # the review when it ends. The shortest took 2 minutes 15 seconds, the longest 21 minutes.
     (
         "| 3 to 6 minutes |",
         "| 2 to 21 minutes |",
+    ),
+    # ----- From the automated review run before delivery -----
+    # The claims ledger counts the evidence for claim 4 as three published reports and one
+    # company's announcement. Two sentences counted it as four reports.
+    (
+        "and four published reports suggest that real systems behave the same way.",
+        "and three published reports and one company's announcement suggest that real systems behave the same way.",
+    ),
+    (
+        "We compared it with the four reports cited in section 3, and they point the same way.",
+        "We compared it with the three published reports and the company's announcement cited in section 3, and they point the same way.",
+    ),
+    # [METR26] gives the median placement of the strongest models, not every placement.
+    (
+        "| The 96th to 98th percentile of participants |",
+        "| A median placement at the 96th to 98th percentile of participants |",
+    ),
+    (
+        "the strongest models placed at the 96th to 98th percentile,",
+        "the strongest models had a median placement at the 96th to 98th percentile,",
     ),
 ]
 
