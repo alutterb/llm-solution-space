@@ -6,5 +6,13 @@
     "chunk": "chunks/00-plan.md",
     "review": "reviews/00-plan-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Sections 1 and 2 accepted",
+    "summary": "The question has two quick answers, and both are now proved: a model that may simply store answers gets any single question right, while a model that reads only a fixed stretch of recent text must eventually repeat itself. Of twelve proved limits examined, eight lift once the model gets steps, memory, a tool or different training, and four bind people too unless people can do what no program can.",
+    "chunk": "chunks/01-principle.md",
+    "review": "reviews/01-principle-round2.md",
+    "rounds": 2
   }
 ]

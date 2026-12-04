@@ -33,6 +33,7 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "If an AI system is accurate and trusted by some set of individuals H, then it cannot be a human-level reasoning system."
 - "for such an accurate, trusted system there are task instances which are easily and provably solvable by a human but not by the system"
 - "We define a system to be accurate if it does not make any false claims"
+- "We define a program to be well-behaved if it terminates on every input"
 - What "trusted" means there: "h has the assumption that the system is accurate"
 - The construction is a program that asks the system about itself: "If A outputs that Gödel program is well-behaved, then the program enters an infinite loop."
 - "If A is accurate, this is a contradiction, hence A cannot output Gödel program is well-behaved."
@@ -60,6 +61,7 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 
 **[Perez21]** J. Pérez, P. Barceló and J. Marinkovic, *Attention is Turing Complete*, Journal of Machine Learning Research, 2021. https://jmlr.org/papers/volume22/20-302/20-302.pdf
 - "We show that the Transformer with hard-attention is Turing complete exclusively based on their capacity to compute and access internal dense representations of the data."
+- The result needs numbers of unlimited precision: "We assume all weights and activations to be rational numbers of arbitrary precision."
 
 **[Schuurmans23]** D. Schuurmans, *Memory Augmented Large Language Models are Computationally Universal*, arXiv:2301.04589, 2023. https://arxiv.org/abs/2301.04589
 - "Any deterministic language model that conditions on strings of bounded length is equivalent to a finite automaton, hence computationally limited."
@@ -89,11 +91,13 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 **[Kalai24]** A. T. Kalai and S. S. Vempala, *Calibrated Language Models Must Hallucinate*, arXiv:2311.14648v3, 2024. https://arxiv.org/abs/2311.14648
 - "there is an inherent statistical lower-bound on the rate that pretrained language models hallucinate certain types of facts, having nothing to do with the transformer LM architecture or data quality"
 - "For “arbitrary” facts whose veracity cannot be determined from the training data, we show that hallucinations must occur at a certain rate for language models that satisfy a statistical calibration condition"
+- What calibrated means there: "Calibration is a natural requirement of a probabilistic predictor meaning that its probabilities can be interpreted as accurate confidences in its own predictions."
 - The authors on its reach: "It should not be taken to mean that hallucination is inevitable."
 - Further training can lower the rate: "procedures that reduce hallucination rates at the cost of reducing calibration as well"
 - So can a lookup: "This also justifies the mitigation of consulting a fact database at generation time"
 
 **[Abbe24]** E. Abbe, S. Bengio, A. Lotfi, C. Sandon and O. Saremi, *How Far Can Transformers Reason? The Globality Barrier and Inductive Scratchpad*, arXiv:2406.06467v3, 2024. https://arxiv.org/abs/2406.06467
+- What globality is: "The globality degree measures the least number of tokens required in addition to the token histogram to correlate nontrivially with the target"
 - "We show here experimentally and theoretically under additional assumptions that distributions with high globality cannot be learned efficiently."
 - Scratch space the model is not taught how to use does not help: "agnostic scratchpads cannot break the globality barrier"
 - "educated scratchpads can break the globality with intermediate steps"
@@ -184,11 +188,21 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "The best AI agent run (of 2 to 5 runs per model) reached a 15.7% speedup over our starting record in 48 hours."
 - "The author of a recent unusually strong record (#92), with AI assistance for coding, estimated spending about 60 hours for a 41% speedup over the previous record."
 - On the same task: "we find that agents outperform and are cheaper than competent speedrunners"
+- On comparing one human record with one agent run: "individual nanoGPT records and agent runs are comparable units of work in terms of time and expenditure, as per contributor interviews", and "believe this comparison is rough but still informative"
 - "time horizons are doubling roughly every 3.61 months"
 - "automation is highest in well-specified, verifiable execution tasks and lowest in open-ended scientific ideation and long-horizon research taste."
+- On the NanoGPT comparison: "Agent solutions (all starting from record #78) and human records aren't perfectly comparable, since each human record builds on previous records."
+- The board-game test is Epoch AI's: "This task is a lightly adapted version of Epoch’s EBR-Bench."
+- From the table headed "Pooled TH1.1 + TH2 50% time horizon (95% CI)", under the standard time estimates: GPT-6 Astra 40 h (13–2645), Opus 5.5 39 h (12–1253). Under two other sets of time estimates the same table gives 29 to 32 hours.
+
+**[METR-TH]** METR, *Task-Completion Time Horizons of Frontier AI Models*. https://metr.org/time-horizons/ Read 3 December 2026.
+- "The task-completion time horizon is the task duration (measured by human expert completion time) at which an AI agent is predicted to succeed with a given level of reliability."
+- "the 50%-time horizon is the duration at which an agent is predicted to succeed half the time"
 
 **[FP2]** M. Abouzaid and others, *First Proof Second Batch*, arXiv:2606.18119v1, 16 June 2026. https://arxiv.org/abs/2606.18119
 - On the first batch, early in 2026: "In the first batch, we made our problems public, allowed the community to work on them for a week, and then released the solutions." And: "we did not grade the solutions"
+- The organisers hold a solution written by a person for each problem. They commit to releasing "the ten problems, the human-generated solutions, the AI-generated solutions, the cost of creating those solutions"
+- Each system had to "solve them in one shot (i.e., with no further interaction), and output the results in within 24 hours"
 - "Each solution was graded by at least two referees who are experts in the mathematical area of the problem."
 - "Across all four systems, a combined total of 7 problems received at least one passing grade (rated as essentially flawless or requiring only minor revisions)."
 - From the report's list of editorial decisions, by our count: system A received a passing grade on six problems (1, 2, 3, 5, 7 and 9), systems B and C on five each, system D on one. No submission passed on problems 4, 8 or 10.
@@ -203,6 +217,8 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "All testing took place between October 2 and 5, with 24 hours for each system and no human input."
 - "The ProofCouncil harness and the underlying OpenAI model each answered two more problems correctly than in the previous batch, reaching 9 of 10 and 7 of 10 respectively."
 - "ProofCouncil and OpenAI respectively cost $1,888 and $36"
+- The first of those is built on the second: "the ProofCouncil harness, which uses Astra as a base model"
+- What the release means by a harness: "Software built around an AI model that breaks a problem into steps, checks work and calls the model or models many times. The same model can perform very differently in different harnesses."
 - "Each of the 10 questions in the benchmark was solved correctly by some system, setting aside citation and exposition issues."
 - "Exposition remains generally weak: even the top system ProofCouncil had a third of its responses receive negative average scores."
 
@@ -216,10 +232,13 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 - "We hold a high bar for considering a problem “solved by AI”, in particular requiring that the core ideas of the solution be unambiguously contributed by AI."
 
 **[Epoch-EBR]** Epoch AI, EBR-bench page. https://epoch.ai/benchmarks/ebr-bench Read 3 December 2026.
+- "Models repeatedly play Earthborne Rangers, a campaign-style board game in which a player explores a wilderness landscape, overcoming obstacles and pursuing objectives."
+- "We chose this game because it is relatively obscure, so models are unlikely to have memorized it during training"
 - "In our early experiments, we saw little evidence of learning from experience: scores stay roughly flat over repeated play, well below an expert human baseline."
 - "As of the release of GPT-6 Astra, we now observe above-median-human average performance, and occasionally top-human performance, from frontier models."
 - "A single playthrough of the segment we evaluate takes an experienced human 2–4 hours, and mastering the game can require dozens of playthroughs."
 - "The top score from any human so far is 21 out of 21."
+- "Participants played in conditions as similar to the AI agents as possible."
 
 **[ClockBench]** ClockBench page. https://clockbench.ai/ Read 3 December 2026.
 - "ClockBench evaluates whether models can read analog clocks - a task that is trivial for humans, but many AI models struggle with."
@@ -237,7 +256,8 @@ Numbers taken from a table on a web page cannot be checked as a quotation. Those
 
 **[NPR-NS]** NPR, *Mathematicians learn little from AI completing unsolved problem*, 22 September 2026. https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little
 - "Although they believe the proof to be technically correct, the dense, 166-page manuscript drafted by AI is proving to be a difficult read."
-- "So far it's been very difficult to really extract any human understanding from this new AI proof"
+- "But mathematicians say that, so far, humanity has learned very little from the solution the company's AI model purportedly found."
+- "So far it's been very difficult to really extract any human understanding from this new AI proof", said by James Maynard, a mathematician at the University of Oxford, as the article reports it.
 
 ## Tools
 
