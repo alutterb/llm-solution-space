@@ -30,5 +30,13 @@
     "chunk": "chunks/03-tests-and-frame.md",
     "review": "reviews/03-tests-and-frame-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Write-up accepted",
+    "summary": "The whole write-up, put together from the accepted pieces, passed review. Its answer is that whether people can solve problems language models cannot depends on what each side may use: no theorem we found gives such a problem once a model has memory, tools and time, and no check of the work by a person is on record.",
+    "chunk": "paper.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 1
   }
 ]

@@ -5,9 +5,10 @@ Usage, from the repo root:
 
 Each edit is a pair (old, new), and the old text must occur exactly once. A passed chunk stays in
 chunks/ exactly as it was reviewed. The edits are of three kinds. Some take up a point that a
-passing review left open, and the note above each names the review. Some repair a pointer, such as
-"the next part", that no longer points at the right place. The rest fill in a fact that was not
-known when the chunk was written, such as the chunk's own review rounds.
+passing review left open, or that the review of one chunk raised about wording another chunk
+shares, and the note above each names the review. Some repair a pointer, such as "the next part",
+that no longer points at the right place. The rest fill in a fact that was not known when the
+chunk was written, such as the chunk's own review rounds.
 """
 import re
 import sys
@@ -37,6 +38,53 @@ EDITS = [
     (
         "Two of our own predictions about it were wrong, as the next part reports,",
         "Two of our own predictions about it were wrong, as the part on predictions reports,",
+    ),
+    # Figure 1 is a table, and the first thing called a table is Table 2. Say so once.
+    (
+        "under one pairing of readings.",
+        "under one pairing of readings. The figure is drawn as a table, and the tables after it are numbered from 2.",
+    ),
+    # From reviews/03-tests-and-frame-round1.md, "Needs a qualification" 3, which asked for this
+    # clause in the abstract. Figure 1 says the same thing in section 1, so it gets the clause too.
+    (
+        "With a checker, reach is set by budget.",
+        "With a checker, reach is set by the chance per attempt and the budget.",
+    ),
+    # From reviews/03-tests-and-frame-round1.md, "Wrong" 4, which was about this statement where
+    # another part repeats it: the theorem proves that this many tries are enough. It does not
+    # prove that fewer would fail.
+    (
+        "The tries needed per step grow like the logarithm of the length of the task, so they hardly grow at all.",
+        "The tries per step that are enough grow like the logarithm of the length of the task, so they hardly grow at all.",
+    ),
+    # ----- The review of the last chunk, which had not happened when the chunk was written -----
+    # The counts are from the eight reviews in reviews/: 3, 0, 2, 0, 1, 0, 4 and 0 points under
+    # "Wrong".
+    (
+        "the reviewing model filed 6 points as wrong in its 6 rounds on the plan and the four sections, all since fixed",
+        "the reviewing model filed 10 points as wrong in its 8 rounds on the plan and on the pieces this write-up was put together from, all since fixed",
+    ),
+    (
+        "The table gives the reviews of the units that passed before this part was written.",
+        "The table gives the reviews of the plan and of the three units the write-up was put together from. The write-up as a whole goes to the same reviewer afterwards, and those reviews are in `reviews/` under the name `paper`.",
+    ),
+    (
+        "| Sections 3 and 4 | 2 | 86, 96 | 1, in round 1 |",
+        "| Sections 3 and 4 | 2 | 86, 96 | 1, in round 1 |\n"
+        "| Every other part, this one among them | 2 | 83, 96 | 4, all in round 1 |",
+    ),
+    (
+        "| Sections 3 and 4 passed in their second round with a score of 96 | `reviews/02-practice-round2.md`; commit `7a69bcf`; `milestones.json`, entry 3 |",
+        "| Sections 3 and 4 passed in their second round with a score of 96 | `reviews/02-practice-round2.md`; commit `7a69bcf`; `milestones.json`, entry 3 |\n"
+        "| The first review of the other parts scored 83. It found four errors. A sentence credited two papers about steps with the gain from memory. This log dated the growth of the list of allowances before the review that caused it. A sentence said the record has no task longer than a few days, against Table 5. And a theorem that proves a number of tries is enough was said to prove that the tries must grow. All four were fixed | `reviews/03-tests-and-frame-round1.md`; `responses/03-tests-and-frame-round1.md` |\n"
+        "| The other parts passed in their second round with a score of 96 | `reviews/03-tests-and-frame-round2.md`; commit `2df6cfc`; `milestones.json`, entry 4 |\n"
+        "| The write-up was put together from the three units by a script, in the order the structure sets. Every change of wording made after a unit passed is listed with its reason | `loop/assemble.py`; `loop/paper_edits.py` |",
+    ),
+    # Timed from the files of the eight rounds: the build log is written when a round starts and
+    # the review when it ends. The shortest took 2 minutes 15 seconds, the longest 21 minutes.
+    (
+        "| 3 to 6 minutes |",
+        "| 2 to 21 minutes |",
     ),
 ]
 

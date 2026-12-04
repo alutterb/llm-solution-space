@@ -4,7 +4,7 @@ An auto research loop on one question, in the author's words:
 
 > trying to define the solution space for LLMs with respect to math and ML. Of course there is goedels incompleteness theorem which is direcly analogous to llms, but a narrower question I have is: are there problems that humans can solve but LLMs cannot?
 
-The write-up is being built a piece at a time. `chunks/00-plan.md` is the plan. `milestones.json` lists what has passed review so far.
+The write-up is `paper.md`. It was built a piece at a time: `chunks/00-plan.md` is the plan, and `milestones.json` lists what passed review.
 
 ## How the loop works
 
@@ -33,8 +33,10 @@ The write-up is being built a piece at a time. `chunks/00-plan.md` is the plan. 
 
 The math: install [elan](https://github.com/leanprover/elan), then run `lake exe cache get` and `lake build` inside `lean/`. The build prints the axioms each theorem depends on.
 
-The quotations: save each source in `sources/ledger.md` as text with `python3 loop/save_source.py <key> <link> <folder>`, then run `python3 loop/check_quotes.py sources/ledger.md <folder>`. It lists every quoted passage in the ledger that it cannot find in the saved texts. The saved texts are not in this repository because most of them are under copyright.
+The quotations: save each source in `sources/ledger.md` as text with `python3 loop/save_source.py <key> <link> <folder>`, then run `python3 loop/check_quotes.py sources/ledger.md <folder>`. It lists every quoted passage in the ledger that it cannot find in the saved texts. A source that is a PDF needs `pdftotext`. The saved texts are not in this repository because most of them are under copyright.
 
 The numbers and the figure: inside `analysis/`, run `uv run --with-requirements requirements.txt jupyter nbconvert --to notebook --execute --inplace figures.ipynb`. It needs [uv](https://docs.astral.sh/uv/).
+
+The write-up: from the repo root, `python3 loop/assemble.py | python3 loop/paper_edits.py > paper.md` rebuilds `paper.md` from the pieces in `chunks/`.
 
 A review: from the repo root, `loop/review.sh chunks/<chunk>.md <round> [context files]` sends one chunk to the reviewer, with the Lean build log and the context files, and writes the review. It needs [OpenCode](https://opencode.ai) with an OpenRouter key.
