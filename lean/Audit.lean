@@ -80,6 +80,7 @@ open SolutionSpace
 #print axioms one_sub_pow_le_mul
 #print axioms one_sub_exp_le_one_sub_pow
 #print axioms prob_some_draw_bounds
+#print axioms pooled_coverage_le
 #print axioms prob_checked_chain
 #print axioms prob_checked_chain_ge
 #print axioms prob_checked_chain_ge_of_tries

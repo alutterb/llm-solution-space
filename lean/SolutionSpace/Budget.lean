@@ -13,6 +13,8 @@ Three facts fix what a budget of attempts buys.
    is far below `1 / k` is out of reach of `k` attempts.
 2. If the attempts are independent draws, `k` of them succeed with chance exactly
    `1 - (1 - p) ^ k`, which is at least `1 - exp (-(k * p))`. So about `1 / p` attempts are enough.
+   That is a statement about one problem. Across a set of problems whose chances differ, the
+   expected share solved is at most what the same formula gives for the average chance.
 3. If each of `n` steps fails with chance at most `δ`, all of them succeed with chance at least
    `1 - n * δ`. A check after every step lets each step be retried on its own, which makes `δ`
    small: about `log (n / ε) / q` tries per step bring the chance of failure below `ε`. Without
@@ -97,6 +99,26 @@ theorem prob_some_draw_bounds (μ : Measure Ω) [IsProbabilityMeasure μ] (k : �
   rw [prob_some_draw μ k hA]
   exact ⟨one_sub_exp_le_one_sub_pow _ measureReal_le_one k,
     one_sub_pow_le_mul _ measureReal_le_one k⟩
+
+/-! ### Many problems at once -/
+
+/-- A benchmark pools problems whose chances differ. Let problem `i` have weight `w i` in the
+benchmark and chance `p i` per attempt, with `k` independent attempts at each problem. The
+expected share of problems solved is at most what the formula for one problem gives when the
+average chance is put in for `p`. So that shortcut never understates the expected share, and it
+can overstate it. -/
+theorem pooled_coverage_le {ι : Type*} (s : Finset ι) (w p : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
+    (hw' : ∑ i ∈ s, w i = 1) (hp : ∀ i ∈ s, p i ≤ 1) (k : ℕ) :
+    ∑ i ∈ s, w i * (1 - (1 - p i) ^ k) ≤ 1 - (1 - ∑ i ∈ s, w i * p i) ^ k := by
+  have h := Real.pow_arith_mean_le_arith_mean_pow s w (fun i => 1 - p i) hw hw'
+    (fun i hi => by linarith [hp i hi]) k
+  have e1 : ∑ i ∈ s, w i * (1 - p i) = 1 - ∑ i ∈ s, w i * p i := by
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hw']
+  have e2 : ∑ i ∈ s, w i * (1 - (1 - p i) ^ k) = 1 - ∑ i ∈ s, w i * (1 - p i) ^ k := by
+    simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hw']
+  rw [e1] at h
+  rw [e2]
+  linarith
 
 /-! ### A task of many steps, checked at every step -/
 
