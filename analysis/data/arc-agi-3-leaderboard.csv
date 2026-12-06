@@ -1,0 +1,32 @@
+lab,model,date,arc_agi_3_standard,arc_agi_3_provider_adapter
+Anthropic,Anthropic Opus 4.6,2025-12-17,0.5,
+OpenAI,GPT-5.4,2026-03-05,0.2,
+Google,Gemini 3.1 Pro (Preview),2026-03-05,0.4,
+xAI,Grok 4.20 (Beta Reasoning),2026-03-05,0.1,
+Anthropic,Opus 4.7,2026-04-16,0.2,
+OpenAI,GPT-5.5,2026-04-23,0.4,
+Anthropic,Claude Opus 4.8,2026-06-01,1.5,
+OpenAI,GPT-5.6 Luna,2026-07-09,0.2,
+OpenAI,GPT-5.6 Sol,2026-07-09,7.8,
+OpenAI,GPT-5.6 Terra,2026-07-09,0.8,
+xAI,Grok 4.5,2026-07-16,0.3,
+Anthropic,Claude Opus 5,2026-07-24,30.2,
+xAI,Grok 4.6,2026-08-11,2.1,
+OpenAI,GPT-6 Astra,2026-09-02,62.7,99.9
+Google,Gemini 3.8 Flash,2026-09-02,10.4,35.0
+DeepSeek,DeepSeek V4.1 Flash,2026-09-10,0.9,3.3
+xAI,Grok 4.7,2026-09-21,1.8,10.0
+OpenAI,GPT-6 Luna,2026-09-22,0.2,0.6
+OpenAI,GPT-6 Sol,2026-09-22,4.6,23.0
+Anthropic,Claude Sonnet 5.5,2026-09-28,24.3,72.4
+OpenAI,GPT-6.1 Sol,2026-09-29,52.7,96.4
+Anthropic,Claude Haiku 5.5,2026-10-07,0.5,2.8
+Google,Gemini 4 Argon,2026-10-13,49.8,97.5
+Meta AI,Muse Spark Open,2026-10-15,0.1,0.4
+DeepSeek,DeepSeek V4.1 Flash 1017,2026-10-17,0.2,5.8
+Inception,Mercury 3 Preview,2026-10-19,0.1,0.2
+Thinking Machines,Inkling 2 Small,2026-11-05,0.3,2.6
+Anthropic,Claude Fable 5.2,2026-11-09,81.2,97.7
+Google,Gemini 4 Carbon,2026-11-10,65.1,99.1
+OpenAI,GPT-6.2 Astra,2026-11-17,70.3,100.0
+OpenAI,GPT-6.2 Sol,2026-11-17,54.9,98.2
